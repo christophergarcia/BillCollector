@@ -118,7 +118,8 @@ struct Dashboard: View {
                     .fontWidth(.expanded).accessibilityAddTraits(.isHeader)
                     .padding(.top, 3).padding(.bottom, 16)
 
-                BalanceCard(total: store.total, nextBill: store.bills.first, currency: BillCurrency(locale))
+                BalanceCard(total: store.total, nextBill: store.bills.first, currency: BillCurrency(locale),
+                            dashboardIsUncovered: sheet == nil)
                 GlassEffectContainer(spacing: 7) {
                     let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
                     layout {
@@ -256,17 +257,30 @@ private struct BalanceCard: View {
     let total: Decimal
     let nextBill: Bill?
     let currency: BillCurrency
+    let dashboardIsUncovered: Bool
     @Environment(\.horizontalSizeClass) private var sizeClass
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize = 48.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Label("Total due", systemImage: "circle.dotted.circle")
-                .modifier(LabelCaps())
-            Text(currency.display(total))
-                .font(.system(size: amountSize, weight: .medium, design: .rounded))
-                .monospacedDigit().lineLimit(1).minimumScaleFactor(0.32)
-                .contentTransition(.numericText()).padding(.top, 4)
+            HStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Label("Total due", systemImage: "circle.dotted.circle")
+                        .modifier(LabelCaps())
+                    Text(currency.display(total))
+                        .font(.system(size: amountSize, weight: .medium, design: .rounded))
+                        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.32)
+                        .contentTransition(.numericText()).padding(.top, 4)
+                }
+                .layoutPriority(1)
+                Spacer(minLength: 0)
+                    .frame(maxHeight: .infinity)
+                    .overlay(alignment: .trailing) {
+                        FlyingBanknotes(dashboardIsUncovered: dashboardIsUncovered)
+                            .frame(maxWidth: 180)
+                    }
+            }
+            .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 23)
             Rectangle().fill(.white.opacity(0.27)).frame(height: 1)
             ViewThatFits(in: .horizontal) {
