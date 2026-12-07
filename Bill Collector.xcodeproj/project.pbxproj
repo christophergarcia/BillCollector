@@ -1,46 +1,85 @@
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
-	classes = {
-	};
-	objectVersion = 46;
+	classes = {};
+	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		8C46C1FA1CDBE5470021307B /* Bill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C46C1F91CDBE5470021307B /* Bill.swift */; };
-		8C46C1FD1CDD153A0021307B /* BillTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C46C1FB1CDD153A0021307B /* BillTableViewController.swift */; };
-		8C46C1FE1CDD153A0021307B /* BillTableViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C46C1FC1CDD153A0021307B /* BillTableViewController.xib */; };
-		8C46C2001CDD173D0021307B /* BillTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C46C1FF1CDD173D0021307B /* BillTableViewCell.swift */; };
-		8C66908A1FBFCB37007BB10D /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C6690891FBFCB37007BB10D /* Images.xcassets */; };
-		8C873ADC1CDAF3890091EAA1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C873ADB1CDAF3890091EAA1 /* AppDelegate.swift */; };
-		8C873ADE1CDAF3890091EAA1 /* BillViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C873ADD1CDAF3890091EAA1 /* BillViewController.swift */; };
-		8C873AE11CDAF3890091EAA1 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8C873ADF1CDAF3890091EAA1 /* Main.storyboard */; };
-		8C873AE31CDAF3890091EAA1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C873AE21CDAF3890091EAA1 /* Assets.xcassets */; };
-		8C873AE61CDAF38A0091EAA1 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8C873AE41CDAF38A0091EAA1 /* LaunchScreen.storyboard */; };
-		8CBAE0DF1CEE66EC00D3B6F2 /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBAE0DE1CEE66EC00D3B6F2 /* OnboardingViewController.swift */; };
-		8CBAE0E11CEE66FF00D3B6F2 /* OnboardingPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBAE0E01CEE66FF00D3B6F2 /* OnboardingPageViewController.swift */; };
-/* End PBXBuildFile section */
+/* Begin PBXContainerItemProxy section */
+		0FFE96F463F807D69F2CDEB3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8C873AD01CDAF3890091EAA1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8C873AD71CDAF3890091EAA1 /* BillCollector */;
+			remoteInfo = BillCollector;
+		};
+		5C03E1C8FD0F80820A2953AA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8C873AD01CDAF3890091EAA1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8C873AD71CDAF3890091EAA1 /* BillCollector */;
+			remoteInfo = BillCollector;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		8C072EC11FB911E20079235F /* AppIcon.appiconset */ = {isa = PBXFileReference; lastKnownFileType = folder; path = AppIcon.appiconset; sourceTree = "<group>"; };
-		8C46C1F91CDBE5470021307B /* Bill.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Bill.swift; sourceTree = "<group>"; };
-		8C46C1FB1CDD153A0021307B /* BillTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BillTableViewController.swift; sourceTree = "<group>"; };
-		8C46C1FC1CDD153A0021307B /* BillTableViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = BillTableViewController.xib; sourceTree = "<group>"; };
-		8C46C1FF1CDD173D0021307B /* BillTableViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BillTableViewCell.swift; sourceTree = "<group>"; };
-		8C6690891FBFCB37007BB10D /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
-		8C873AD81CDAF3890091EAA1 /* Bill Collector.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bill Collector.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		8C873ADB1CDAF3890091EAA1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		8C873ADD1CDAF3890091EAA1 /* BillViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillViewController.swift; sourceTree = "<group>"; };
-		8C873AE01CDAF3890091EAA1 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		8C873AE21CDAF3890091EAA1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		8C873AE51CDAF38A0091EAA1 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		8C873AE71CDAF38A0091EAA1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		8CBAE0DE1CEE66EC00D3B6F2 /* OnboardingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
-		8CBAE0E01CEE66FF00D3B6F2 /* OnboardingPageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingPageViewController.swift; sourceTree = "<group>"; };
+		8C873AD81CDAF3890091EAA1 /* Bill Collector.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "Bill Collector.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		263AA7604F720BBE5B796EE5 /* BillCollectorTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = BillCollectorTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		93E46A602338E07A8524AEF6 /* BillCollectorUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = BillCollectorUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		FC233BDA2344D97687F5A251 /* BillCollector */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BillCollector;
+			sourceTree = "<group>";
+		};
+		A15BAE29D077123B12BD5DB3 /* BillCollectorTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BillCollectorTests;
+			sourceTree = "<group>";
+		};
+		870DD5D77384367D04D4AFA4 /* BillCollectorUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BillCollectorUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
-		8C873AD51CDAF3890091EAA1 /* Frameworks */ = {
+		91024282FFD499F5807DB5BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F4D1FFCC168A544A9D5A527 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91D9BD03D723BF0123C9DD1D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -50,97 +89,24 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		8C873ACF1CDAF3890091EAA1 = {
-			isa = PBXGroup;
-			children = (
-				8C873ADA1CDAF3890091EAA1 /* BillCollector */,
-				8C873AD91CDAF3890091EAA1 /* Products */,
-				8C884A3A1F4E641600EEA470 /* Frameworks */,
-			);
-			sourceTree = "<group>";
-		};
-		8C873AD91CDAF3890091EAA1 /* Products */ = {
+		0A3E27B8CA818264D75C8D81 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				8C873AD81CDAF3890091EAA1 /* Bill Collector.app */,
+				263AA7604F720BBE5B796EE5 /* BillCollectorTests.xctest */,
+				93E46A602338E07A8524AEF6 /* BillCollectorUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		8C873ADA1CDAF3890091EAA1 /* BillCollector */ = {
+		4813494D137E1631BBA301D5 /* Main group */ = {
 			isa = PBXGroup;
 			children = (
-				8CB66D041CFF7F23005E3B2B /* Application */,
-				8CB66D031CFF7EFD005E3B2B /* Models */,
-				8CB66D021CFF7E56005E3B2B /* Controllers */,
-				8CB66D051CFF8010005E3B2B /* Storyboards */,
-				8C873AE21CDAF3890091EAA1 /* Assets.xcassets */,
-				8C072EC11FB911E20079235F /* AppIcon.appiconset */,
-				8CB66D061CFF8020005E3B2B /* Library */,
-				8CB66D071CFF8044005E3B2B /* Views */,
-				8C6690891FBFCB37007BB10D /* Images.xcassets */,
+				FC233BDA2344D97687F5A251 /* BillCollector */,
+				A15BAE29D077123B12BD5DB3 /* BillCollectorTests */,
+				870DD5D77384367D04D4AFA4 /* BillCollectorUITests */,
+				0A3E27B8CA818264D75C8D81 /* Products */,
 			);
-			path = BillCollector;
-			sourceTree = "<group>";
-		};
-		8C884A3A1F4E641600EEA470 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		8CB66D021CFF7E56005E3B2B /* Controllers */ = {
-			isa = PBXGroup;
-			children = (
-				8C873ADD1CDAF3890091EAA1 /* BillViewController.swift */,
-				8CBAE0DE1CEE66EC00D3B6F2 /* OnboardingViewController.swift */,
-				8CBAE0E01CEE66FF00D3B6F2 /* OnboardingPageViewController.swift */,
-				8C46C1FB1CDD153A0021307B /* BillTableViewController.swift */,
-			);
-			name = Controllers;
-			sourceTree = "<group>";
-		};
-		8CB66D031CFF7EFD005E3B2B /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				8C46C1F91CDBE5470021307B /* Bill.swift */,
-			);
-			name = Models;
-			sourceTree = "<group>";
-		};
-		8CB66D041CFF7F23005E3B2B /* Application */ = {
-			isa = PBXGroup;
-			children = (
-				8C873ADB1CDAF3890091EAA1 /* AppDelegate.swift */,
-			);
-			name = Application;
-			sourceTree = "<group>";
-		};
-		8CB66D051CFF8010005E3B2B /* Storyboards */ = {
-			isa = PBXGroup;
-			children = (
-				8C873ADF1CDAF3890091EAA1 /* Main.storyboard */,
-				8C873AE41CDAF38A0091EAA1 /* LaunchScreen.storyboard */,
-			);
-			name = Storyboards;
-			sourceTree = "<group>";
-		};
-		8CB66D061CFF8020005E3B2B /* Library */ = {
-			isa = PBXGroup;
-			children = (
-				8C873AE71CDAF38A0091EAA1 /* Info.plist */,
-			);
-			name = Library;
-			sourceTree = "<group>";
-		};
-		8CB66D071CFF8044005E3B2B /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				8C46C1FC1CDD153A0021307B /* BillTableViewController.xib */,
-				8C46C1FF1CDD173D0021307B /* BillTableViewCell.swift */,
-			);
-			name = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -148,20 +114,65 @@
 /* Begin PBXNativeTarget section */
 		8C873AD71CDAF3890091EAA1 /* BillCollector */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8C873AF51CDAF38A0091EAA1 /* Build configuration list for PBXNativeTarget "BillCollector" */;
+			buildConfigurationList = 06CB67C35A91E16DBD17B949 /* Build configuration list for BillCollector */;
 			buildPhases = (
-				8C873AD41CDAF3890091EAA1 /* Sources */,
-				8C873AD51CDAF3890091EAA1 /* Frameworks */,
-				8C873AD61CDAF3890091EAA1 /* Resources */,
+				D8AFF257B45D0C513672EC45 /* Sources */,
+				91024282FFD499F5807DB5BC /* Frameworks */,
+				DC549ACCB7C726C62ECFD4E2 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				FC233BDA2344D97687F5A251 /* BillCollector */,
+			);
 			name = BillCollector;
 			productName = BillCollector;
 			productReference = 8C873AD81CDAF3890091EAA1 /* Bill Collector.app */;
-			productType = "com.apple.product-type.application";
+			productType = com.apple.product-type.application;
+		};
+		385CFDBC00EC320316994607 /* BillCollectorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BBEDBF436691A6FB4ED18E1D /* Build configuration list for BillCollectorTests */;
+			buildPhases = (
+				4497A2A120B3B543F34CF9E8 /* Sources */,
+				0F4D1FFCC168A544A9D5A527 /* Frameworks */,
+				FC495CB4BDDD6AE9C8A1E64A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FEB88C6524924B9739711DC7 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A15BAE29D077123B12BD5DB3 /* BillCollectorTests */,
+			);
+			name = BillCollectorTests;
+			productName = BillCollectorTests;
+			productReference = 263AA7604F720BBE5B796EE5 /* BillCollectorTests.xctest */;
+			productType = com.apple.product-type.bundle.unit-test;
+		};
+		D3EF7DE562F9A4A34A9A0B05 /* BillCollectorUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F39F41D0F9A1459B523C2622 /* Build configuration list for BillCollectorUITests */;
+			buildPhases = (
+				6AD5D292D15FD66B4DB37194 /* Sources */,
+				91D9BD03D723BF0123C9DD1D /* Frameworks */,
+				A5C60DFF93C6FA09176D759C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D557C12DCD7DD4CF6FD3CF53 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				870DD5D77384367D04D4AFA4 /* BillCollectorUITests */,
+			);
+			name = BillCollectorUITests;
+			productName = BillCollectorUITests;
+			productReference = 93E46A602338E07A8524AEF6 /* BillCollectorUITests.xctest */;
+			productType = com.apple.product-type.bundle.ui-testing;
 		};
 /* End PBXNativeTarget section */
 
@@ -169,251 +180,249 @@
 		8C873AD01CDAF3890091EAA1 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 0730;
-				LastUpgradeCheck = 1100;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
 				ORGANIZATIONNAME = "Christopher Garcia";
-				TargetAttributes = {
-					8C873AD71CDAF3890091EAA1 = {
-						CreatedOnToolsVersion = 7.3;
-						DevelopmentTeam = R886842J35;
-						LastSwiftMigration = 1100;
-					};
-				};
 			};
-			buildConfigurationList = 8C873AD31CDAF3890091EAA1 /* Build configuration list for PBXProject "Bill Collector" */;
-			compatibilityVersion = "Xcode 3.2";
+			buildConfigurationList = 76F8DEC3DFE0BDB465198890 /* Build configuration list for Bill Collector */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 8C873ACF1CDAF3890091EAA1;
-			productRefGroup = 8C873AD91CDAF3890091EAA1 /* Products */;
+			mainGroup = 4813494D137E1631BBA301D5 /* Main group */;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0A3E27B8CA818264D75C8D81 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8C873AD71CDAF3890091EAA1 /* BillCollector */,
+				385CFDBC00EC320316994607 /* BillCollectorTests */,
+				D3EF7DE562F9A4A34A9A0B05 /* BillCollectorUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		8C873AD61CDAF3890091EAA1 /* Resources */ = {
+		DC549ACCB7C726C62ECFD4E2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8C873AE61CDAF38A0091EAA1 /* LaunchScreen.storyboard in Resources */,
-				8C66908A1FBFCB37007BB10D /* Images.xcassets in Resources */,
-				8C873AE31CDAF3890091EAA1 /* Assets.xcassets in Resources */,
-				8C46C1FE1CDD153A0021307B /* BillTableViewController.xib in Resources */,
-				8C873AE11CDAF3890091EAA1 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FC495CB4BDDD6AE9C8A1E64A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5C60DFF93C6FA09176D759C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		8C873AD41CDAF3890091EAA1 /* Sources */ = {
+		D8AFF257B45D0C513672EC45 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8C873ADE1CDAF3890091EAA1 /* BillViewController.swift in Sources */,
-				8CBAE0DF1CEE66EC00D3B6F2 /* OnboardingViewController.swift in Sources */,
-				8C46C1FA1CDBE5470021307B /* Bill.swift in Sources */,
-				8C46C1FD1CDD153A0021307B /* BillTableViewController.swift in Sources */,
-				8C873ADC1CDAF3890091EAA1 /* AppDelegate.swift in Sources */,
-				8CBAE0E11CEE66FF00D3B6F2 /* OnboardingPageViewController.swift in Sources */,
-				8C46C2001CDD173D0021307B /* BillTableViewCell.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4497A2A120B3B543F34CF9E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6AD5D292D15FD66B4DB37194 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		8C873ADF1CDAF3890091EAA1 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				8C873AE01CDAF3890091EAA1 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
+/* Begin PBXTargetDependency section */
+		FEB88C6524924B9739711DC7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8C873AD71CDAF3890091EAA1 /* BillCollector */;
+			targetProxy = 0FFE96F463F807D69F2CDEB3 /* PBXContainerItemProxy */;
 		};
-		8C873AE41CDAF38A0091EAA1 /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				8C873AE51CDAF38A0091EAA1 /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
+		D557C12DCD7DD4CF6FD3CF53 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8C873AD71CDAF3890091EAA1 /* BillCollector */;
+			targetProxy = 5C03E1C8FD0F80820A2953AA /* PBXContainerItemProxy */;
 		};
-/* End PBXVariantGroup section */
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		8C873AF31CDAF38A0091EAA1 /* Debug */ = {
+		73EBF6644258C120893E685D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
-				CLANG_CXX_LIBRARY = "libc++";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				COPY_PHASE_STRIP = NO;
+				CODE_SIGN_STYLE = Automatic;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				DEVELOPMENT_TEAM = R886842J35;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu99;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
-				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = -Onone;
 			};
 			name = Debug;
 		};
-		8C873AF41CDAF38A0091EAA1 /* Release */ = {
+		0B0C687DF8B6B8DC790B519C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
-				CLANG_CXX_LIBRARY = "libc++";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu99;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				CODE_SIGN_STYLE = Automatic;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				DEVELOPMENT_TEAM = R886842J35;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		8C873AF61CDAF38A0091EAA1 /* Debug */ = {
+		B00CCDD09424E369308D67FA /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				DEVELOPMENT_TEAM = R886842J35;
-				INFOPLIST_FILE = BillCollector/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cmgarcia.BillCollector;
 				PRODUCT_NAME = "Bill Collector";
-				PROVISIONING_PROFILE = "";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_MODULE_NAME = BillCollector;
+				CURRENT_PROJECT_VERSION = 2;
+				MARKETING_VERSION = 2.0;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bill Collector";
+				INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.finance;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				ENABLE_PREVIEWS = YES;
 			};
 			name = Debug;
 		};
-		8C873AF71CDAF38A0091EAA1 /* Release */ = {
+		1B104479E55E37CF8A63CBDF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				DEVELOPMENT_TEAM = R886842J35;
-				INFOPLIST_FILE = BillCollector/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cmgarcia.BillCollector;
 				PRODUCT_NAME = "Bill Collector";
-				PROVISIONING_PROFILE = "";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_MODULE_NAME = BillCollector;
+				CURRENT_PROJECT_VERSION = 2;
+				MARKETING_VERSION = 2.0;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bill Collector";
+				INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.finance;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				ENABLE_PREVIEWS = YES;
+			};
+			name = Release;
+		};
+		06447CFE7C9EC0DF95758D28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cmgarcia.BillCollectorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bill Collector.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Bill Collector";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+			name = Debug;
+		};
+		C7B5381B563420DB10153B50 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cmgarcia.BillCollectorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bill Collector.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Bill Collector";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+			name = Release;
+		};
+		156F725150A84FCB69393542 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cmgarcia.BillCollectorUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = BillCollector;
+			};
+			name = Debug;
+		};
+		C23B5A69B2E27C3E5F160FC6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cmgarcia.BillCollectorUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = BillCollector;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		8C873AD31CDAF3890091EAA1 /* Build configuration list for PBXProject "Bill Collector" */ = {
+		76F8DEC3DFE0BDB465198890 /* Build configuration list for Bill Collector */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8C873AF31CDAF38A0091EAA1 /* Debug */,
-				8C873AF41CDAF38A0091EAA1 /* Release */,
+				73EBF6644258C120893E685D /* Debug */,
+				0B0C687DF8B6B8DC790B519C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8C873AF51CDAF38A0091EAA1 /* Build configuration list for PBXNativeTarget "BillCollector" */ = {
+		06CB67C35A91E16DBD17B949 /* Build configuration list for BillCollector */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8C873AF61CDAF38A0091EAA1 /* Debug */,
-				8C873AF71CDAF38A0091EAA1 /* Release */,
+				B00CCDD09424E369308D67FA /* Debug */,
+				1B104479E55E37CF8A63CBDF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BBEDBF436691A6FB4ED18E1D /* Build configuration list for BillCollectorTests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				06447CFE7C9EC0DF95758D28 /* Debug */,
+				C7B5381B563420DB10153B50 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F39F41D0F9A1459B523C2622 /* Build configuration list for BillCollectorUITests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				156F725150A84FCB69393542 /* Debug */,
+				C23B5A69B2E27C3E5F160FC6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

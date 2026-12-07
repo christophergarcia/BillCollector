@@ -2,6 +2,6 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "self:/Users/cmgarcia/Dropbox/Xcode Projects/BillCollector/Bill Collector.xcodeproj">
+      location = "self:">
    </FileRef>
 </Workspace>
