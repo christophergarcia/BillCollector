@@ -54,7 +54,7 @@ struct Dashboard: View {
             }
         }
         .foregroundStyle(Palette.ink)
-        .tint(Palette.violet)
+        .tint(Palette.blue)
         .task { load() }
         .sheet(item: $sheet) { route in
             switch route {
@@ -96,9 +96,9 @@ struct Dashboard: View {
         return List {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    EnvelopeMark()
-                        .padding(3).frame(width: 34, height: 34)
-                        .background(Color(red: 0.14, green: 0.12, blue: 0.26).gradient, in: .rect(cornerRadius: 10))
+                    Image(decorative: "BrandMark")
+                        .resizable().frame(width: 34, height: 34)
+                        .clipShape(.rect(cornerRadius: 10))
                     Text("Bill Collector").font(.headline.weight(.semibold))
                     Spacer()
                     if sizeClass == .regular { addButton }
@@ -112,7 +112,7 @@ struct Dashboard: View {
                 .padding(.bottom, 24)
 
                 Text(now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                    .modifier(LabelCaps()).foregroundStyle(Palette.violet)
+                    .modifier(LabelCaps()).foregroundStyle(Palette.blue)
                 Text("Overview")
                     .font(.system(.largeTitle, design: .serif, weight: .medium))
                     .fontWidth(.expanded).accessibilityAddTraits(.isHeader)
@@ -122,7 +122,7 @@ struct Dashboard: View {
                 GlassEffectContainer(spacing: 7) {
                     let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
                     layout {
-                        metric(.upcoming, count: store.bills.count - overdueCount, symbol: "calendar", color: Palette.teal)
+                        metric(.upcoming, count: store.bills.count - overdueCount, symbol: "calendar", color: Palette.green)
                         metric(.overdue, count: overdueCount, symbol: "clock.badge.exclamationmark", color: Palette.coral)
                     }
                 }
@@ -191,7 +191,7 @@ struct Dashboard: View {
                 .font(.headline).foregroundStyle(.white).padding(.horizontal, 22).padding(.vertical, 7)
         }
         .buttonStyle(.glassProminent)
-        .tint(Color(red: 0.37, green: 0.28, blue: 0.68))
+        .tint(Palette.brandBlue)
         .accessibilityIdentifier("addBill")
     }
 
@@ -262,7 +262,7 @@ private struct BalanceCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Label("Total due", systemImage: "circle.dotted.circle")
-                .modifier(LabelCaps()).foregroundStyle(Color(white: 0.9))
+                .modifier(LabelCaps())
             Text(currency.display(total))
                 .font(.system(size: amountSize, weight: .medium, design: .rounded))
                 .monospacedDigit().lineLimit(1).minimumScaleFactor(0.32)
@@ -277,24 +277,8 @@ private struct BalanceCard: View {
         }
         .padding(20).frame(maxWidth: .infinity, minHeight: sizeClass == .regular ? 238 : 181, alignment: .leading)
         .foregroundStyle(.white)
-        .background {
-            Color.black
-                .overlay { Image("BalanceArtwork").resizable().scaledToFill() }
-                .clipped()
-                .overlay {
-                    LinearGradient(stops: [.init(color: .black.opacity(0.30), location: 0),
-                                           .init(color: .black.opacity(0.54), location: 0.58),
-                                           .init(color: .clear, location: 0.92)],
-                                   startPoint: .leading, endPoint: .trailing)
-                }
-                .overlay {
-                    LinearGradient(stops: [.init(color: .clear, location: 0.52), .init(color: .black.opacity(0.76), location: 1)],
-                                   startPoint: .top, endPoint: .bottom)
-                }
-        }
-        .clipShape(.rect(cornerRadius: 24))
-        .overlay { RoundedRectangle(cornerRadius: 24).stroke(.white.opacity(0.20), lineWidth: 1) }
-        .shadow(color: .indigo.opacity(0.18), radius: 10, y: 5)
+        .background(Palette.brandBlue, in: .rect(cornerRadius: 24))
+        .shadow(color: Palette.brandBlue.opacity(0.16), radius: 10, y: 5)
         .accessibilityElement(children: .combine)
     }
 

@@ -56,6 +56,7 @@ struct BillEditor: View {
                 Section {
                     DatePicker("Due date", selection: $due, displayedComponents: .date)
                     Toggle("Estimated amount", isOn: $estimate)
+                        .tint(Palette.green)
                 } footer: {
                     Text("Mark an amount as estimated until your statement arrives.")
                 }
@@ -75,7 +76,7 @@ struct BillEditor: View {
                 }
             }
         }
-        .tint(Palette.violet)
+        .tint(Palette.blue)
         .alert("Couldn’t save the bill", isPresented: Binding(
             get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } }
         )) { Button("OK") {} } message: { Text(errorMessage ?? "") }
@@ -112,12 +113,12 @@ struct BillGuide: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
-        .tint(Palette.violet)
+        .tint(Palette.blue)
     }
 
     private func guideRow(_ symbol: String, _ title: String, _ detail: String) -> some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: symbol).frame(width: 38, height: 38).foregroundStyle(Palette.violet)
+            Image(systemName: symbol).frame(width: 38, height: 38).foregroundStyle(Palette.blue)
                 .glassEffect(.regular, in: .circle)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)

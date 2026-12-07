@@ -22,9 +22,9 @@ struct BillRow: View {
                         Text(bill.due.date.formatted(.dateTime.day()))
                             .font(.system(.title3, design: .rounded, weight: .semibold))
                     }
-                    .foregroundStyle(overdue ? Palette.coral : Palette.violet)
+                    .foregroundStyle(overdue ? Palette.coral : Palette.blue)
                     .padding(5).frame(minWidth: 48, minHeight: 51)
-                    .background((overdue ? Palette.coral : Palette.violet).opacity(0.09), in: .rect(cornerRadius: 12))
+                    .background((overdue ? Palette.coral : Palette.blue).opacity(0.09), in: .rect(cornerRadius: 12))
                     let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 5)) : AnyLayout(HStackLayout(spacing: 6))
                     layout {
                         VStack(alignment: .leading, spacing: 4) {
@@ -60,11 +60,11 @@ struct BillRow: View {
         .overlay { RoundedRectangle(cornerRadius: 18).stroke(Palette.rule, lineWidth: 1).allowsHitTesting(false) }
         .padding(.vertical, 4)
         .swipeActions(edge: .leading, allowsFullSwipe: false) {
-            Button("Mark paid", systemImage: "checkmark", action: pay).tint(Palette.teal)
+            Button("Mark paid", systemImage: "checkmark", action: pay).tint(Palette.green)
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button("Delete", systemImage: "trash", action: delete).tint(.red)
-            Button(bill.isEstimate ? "Confirm" : "Estimate", systemImage: "pencil", action: toggleEstimate).tint(Palette.violet)
+            Button(bill.isEstimate ? "Confirm" : "Estimate", systemImage: "pencil", action: toggleEstimate).tint(Palette.blue)
         }
     }
 
