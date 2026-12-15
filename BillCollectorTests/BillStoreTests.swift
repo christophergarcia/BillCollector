@@ -73,6 +73,21 @@ struct BillStoreTests {
         #expect(store.bills.isEmpty)
     }
 
+    @Test func seedsInitialBillsOnceWithoutResurrectingDeletedData() throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let samples = Bill.simulatorSamples()
+        let store = BillStore(file: file, legacyFile: legacy, initialBills: samples)
+        try store.load()
+        #expect(store.bills.count == 4)
+        #expect(store.total == Decimal(string: "1712.39"))
+        for bill in store.bills {
+            try store.delete(bill.id)
+        }
+        let reopened = BillStore(file: file, legacyFile: legacy, initialBills: samples)
+        try reopened.load()
+        #expect(reopened.bills.isEmpty)
+    }
+
     @Test func currencyEntryIsExactAndLocaleAware() {
         let us = BillCurrency(Locale(identifier: "en_US"))
         let de = BillCurrency(Locale(identifier: "de_DE"))

@@ -89,89 +89,56 @@ struct Dashboard: View {
         do { try action() } catch { failure = error.localizedDescription }
     }
 
+    private var usesColumns: Bool { sizeClass == .regular && !typeSize.isAccessibilitySize }
+
     private func ledger(now: Date) -> some View {
         let today = BillDay(now)
         let overdueCount = store.bills.filter { $0.due < today }.count
         let visible = store.bills.filter { filter.includes($0, today: today) }
-        return List {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    Image(decorative: "BrandMark")
-                        .resizable().frame(width: 34, height: 34)
-                        .clipShape(.rect(cornerRadius: 10))
-                    Text("Bill Collector").font(.headline.weight(.semibold))
-                    Spacer()
-                    if sizeClass == .regular { addButton }
-                    Button { sheet = .guide } label: {
-                        Image(systemName: "questionmark").font(.body.weight(.semibold))
-                            .frame(width: 32, height: 34)
-                    }
-                    .buttonStyle(.glass).buttonBorderShape(.circle)
-                    .accessibilityLabel("Bill guide")
-                }
-                .padding(.bottom, 24)
-
-                Text(now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                    .modifier(LabelCaps()).foregroundStyle(Palette.blue)
-                Text("Overview")
-                    .font(.system(.largeTitle, design: .serif, weight: .medium))
-                    .fontWidth(.expanded).accessibilityAddTraits(.isHeader)
-                    .padding(.top, 3).padding(.bottom, 16)
-
-                BalanceCard(total: store.total, nextBill: store.bills.first, currency: BillCurrency(locale),
-                            dashboardIsUncovered: sheet == nil)
-                GlassEffectContainer(spacing: 7) {
-                    let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
-                    layout {
-                        metric(.upcoming, count: store.bills.count - overdueCount, symbol: "calendar", color: Palette.green)
-                        metric(.overdue, count: overdueCount, symbol: "clock.badge.exclamationmark", color: Palette.coral)
-                    }
-                }
-                .padding(.top, 12)
-
-                HStack(alignment: .center) {
-                    Text("Bill schedule")
-                        .font(.system(.title2, design: .serif, weight: .medium))
-                        .accessibilityAddTraits(.isHeader)
-                    Spacer()
-                    Menu {
-                        Picker("Show bills", selection: $filter) {
-                            ForEach(BillFilter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                        }
-                    } label: {
-                        HStack(spacing: 5) {
-                            Text(filter.rawValue)
-                            Image(systemName: "chevron.down").font(.caption2.bold())
-                        }
-                        .font(.subheadline.weight(.medium)).foregroundStyle(Palette.muted)
-                        .frame(minHeight: 44)
-                    }
-                    .accessibilityLabel("Filter schedule, \(filter.rawValue)")
-                }
-                .padding(.top, 18)
+        let wide = usesColumns
+        return GeometryReader { geometry in
+            let topMargin: CGFloat = geometry.safeAreaInsets.top < 16 ? 20 : 12
+            let summary = ScrollView {
+                overview(now: now, overdueCount: overdueCount)
+                    .padding(.top, topMargin)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 20)
             }
-            .ledgerRow()
-
-            if visible.isEmpty {
-                emptySchedule
-                    .padding(.vertical, 4)
-                    .ledgerRow()
-            } else {
-                ForEach(visible) { bill in
-                    BillRow(bill: bill, today: today, currency: BillCurrency(locale),
-                            edit: { sheet = .edit(bill) },
-                            pay: { pay(bill) }, toggleEstimate: { toggleEstimate(bill) },
-                            delete: { pendingDelete = bill })
+            let schedule = List {
+                if !wide {
+                    overview(now: now, overdueCount: overdueCount)
+                        .padding(.top, geometry.safeAreaInsets.top < 16 ? 16 : 4)
                         .ledgerRow()
                 }
+                scheduleHeading
+                    .padding(.top, wide ? topMargin : 18)
+                    .padding(.bottom, wide ? 12 : 0)
+                    .ledgerRow()
+                scheduleRows(visible, today: today)
             }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .environment(\.defaultMinListRowHeight, 0)
+
+            Group {
+                if #available(iOS 27.1, *), wide, !geometry.reservedRegions(kind: .division).isEmpty {
+                    ArrangementView { summary } secondary: { schedule }
+                        .arrangementViewStyle(.split)
+                } else if wide {
+                    HStack(alignment: .top, spacing: 0) {
+                        summary.frame(width: min(400, geometry.size.width * 0.43))
+                        Divider().ignoresSafeArea(edges: .vertical)
+                        schedule
+                    }
+                } else {
+                    schedule
+                }
+            }
+            .frame(maxWidth: wide ? 1180 : 720)
+            .frame(maxWidth: .infinity)
         }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
-        .environment(\.defaultMinListRowHeight, 0)
-        .frame(maxWidth: 720)
         .safeAreaBar(edge: .bottom) {
-            if sizeClass != .regular {
+            if !wide {
                 addButton
                     .padding(.vertical, 9)
                     .frame(maxWidth: .infinity)
@@ -182,6 +149,88 @@ struct Dashboard: View {
                                                  startPoint: .top, endPoint: .bottom))
                             .ignoresSafeArea(edges: .bottom)
                     }
+            }
+        }
+    }
+
+    private func overview(now: Date, overdueCount: Int) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
+                        .modifier(LabelCaps()).foregroundStyle(Palette.blue)
+                    Text("Overview")
+                        .font(.system(.largeTitle, design: .serif, weight: .medium))
+                        .fontWidth(.expanded).accessibilityAddTraits(.isHeader)
+                }
+                Spacer(minLength: 8)
+                Button { sheet = .guide } label: {
+                    Image(systemName: "questionmark").font(.body.weight(.semibold))
+                        .frame(width: 30, height: 30)
+                }
+                .buttonStyle(.glass).buttonBorderShape(.circle)
+                .accessibilityLabel("Bill guide")
+            }
+            .padding(.bottom, 16)
+
+            BalanceCard(total: store.total, nextBill: store.bills.first, currency: BillCurrency(locale))
+            GlassEffectContainer(spacing: 7) {
+                let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+                layout {
+                    metric(.upcoming, count: store.bills.count - overdueCount, symbol: "calendar", color: Palette.green)
+                    metric(.overdue, count: overdueCount, symbol: "clock.badge.exclamationmark", color: Palette.coral)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.top, 12)
+        }
+    }
+
+    private var scheduleHeading: some View {
+        HStack(alignment: .center, spacing: 12) {
+            Text("Bill schedule")
+                .font(.system(.title2, design: .serif, weight: .medium))
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            Menu {
+                Picker("Show bills", selection: $filter) {
+                    ForEach(BillFilter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                }
+            } label: {
+                HStack(spacing: 5) {
+                    Text(filter.rawValue)
+                    Image(systemName: "chevron.down").font(.caption2.bold())
+                }
+                .font(.subheadline.weight(.medium)).foregroundStyle(Palette.muted)
+                .frame(minHeight: 44)
+            }
+            .accessibilityLabel("Filter schedule, \(filter.rawValue)")
+            if usesColumns {
+                Button { sheet = .add } label: {
+                    Image(systemName: "plus").font(.body.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 30, height: 30)
+                }
+                .buttonStyle(.glassProminent).buttonBorderShape(.circle).tint(Palette.brandBlue)
+                .accessibilityLabel("Add bill").accessibilityIdentifier("addBill")
+            }
+        }
+        .frame(minHeight: 44)
+    }
+
+    @ViewBuilder
+    private func scheduleRows(_ visible: [Bill], today: BillDay) -> some View {
+        if visible.isEmpty {
+            emptySchedule
+                .padding(.vertical, 4)
+                .ledgerRow()
+        } else {
+            ForEach(visible) { bill in
+                BillRow(bill: bill, today: today, currency: BillCurrency(locale),
+                        edit: { sheet = .edit(bill) },
+                        pay: { pay(bill) }, toggleEstimate: { toggleEstimate(bill) },
+                        delete: { pendingDelete = bill })
+                    .ledgerRow()
             }
         }
     }
@@ -200,16 +249,22 @@ struct Dashboard: View {
         Button {
             filter = filter == scope ? .all : scope
         } label: {
-            HStack(spacing: 9) {
-                Image(systemName: symbol)
-                    .font(.body.weight(.medium)).foregroundStyle(color)
-                    .frame(width: 32, height: 32).background(color.opacity(0.10), in: .circle)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(count, format: .number).font(.title3.bold()).monospacedDigit()
-                    Text(scope.rawValue).font(.caption).foregroundStyle(Palette.muted)
+            let symbolView = Image(systemName: symbol)
+                .font(.body.weight(.medium)).foregroundStyle(color)
+                .frame(width: 32, height: 32).background(color.opacity(0.10), in: .circle)
+            let value = Text(count, format: .number).font(.title3.bold()).monospacedDigit()
+            let label = Text(scope.rawValue).font(.caption).foregroundStyle(Palette.muted)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 9) {
+                    symbolView
+                    VStack(alignment: .leading, spacing: 1) { value; label }
                 }
-                Spacer(minLength: 0)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) { symbolView; value }
+                    label
+                }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .padding(.horizontal, 12).padding(.vertical, 11)
             .contentShape(.rect)
         }
@@ -257,30 +312,16 @@ private struct BalanceCard: View {
     let total: Decimal
     let nextBill: Bill?
     let currency: BillCurrency
-    let dashboardIsUncovered: Bool
-    @Environment(\.horizontalSizeClass) private var sizeClass
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize = 48.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 0) {
-                VStack(alignment: .leading, spacing: 0) {
-                    Label("Total due", systemImage: "circle.dotted.circle")
-                        .modifier(LabelCaps())
-                    Text(currency.display(total))
-                        .font(.system(size: amountSize, weight: .medium, design: .rounded))
-                        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.32)
-                        .contentTransition(.numericText()).padding(.top, 4)
-                }
-                .layoutPriority(1)
-                Spacer(minLength: 0)
-                    .frame(maxHeight: .infinity)
-                    .overlay(alignment: .trailing) {
-                        FlyingBanknotes(dashboardIsUncovered: dashboardIsUncovered)
-                            .frame(maxWidth: 180)
-                    }
-            }
-            .fixedSize(horizontal: false, vertical: true)
+            Label("Total due", systemImage: "circle.dotted.circle")
+                .modifier(LabelCaps())
+            Text(currency.display(total))
+                .font(.system(size: amountSize, weight: .medium, design: .rounded))
+                .monospacedDigit().lineLimit(1).minimumScaleFactor(0.32)
+                .contentTransition(.numericText()).padding(.top, 4)
             Spacer(minLength: 23)
             Rectangle().fill(.white.opacity(0.27)).frame(height: 1)
             ViewThatFits(in: .horizontal) {
@@ -289,7 +330,7 @@ private struct BalanceCard: View {
             }
             .padding(.top, 11)
         }
-        .padding(20).frame(maxWidth: .infinity, minHeight: sizeClass == .regular ? 238 : 181, alignment: .leading)
+        .padding(20).frame(maxWidth: .infinity, minHeight: 181, alignment: .leading)
         .foregroundStyle(.white)
         .background(Palette.brandBlue, in: .rect(cornerRadius: 24))
         .shadow(color: Palette.brandBlue.opacity(0.16), radius: 10, y: 5)

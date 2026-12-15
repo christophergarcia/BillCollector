@@ -51,6 +51,32 @@ struct Bill: Identifiable, Codable, Equatable {
     }
 }
 
+#if DEBUG
+extension Bill {
+    static func simulatorSamples(relativeTo now: Date = .now) -> [Bill] {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .autoupdatingCurrent
+        let today = BillDay(now).date
+        let offset: (Int) -> BillDay = { days in
+            BillDay(calendar.date(byAdding: .day, value: days, to: today)!)
+        }
+        let nextMonth = calendar.date(byAdding: .month, value: 1, to: today)!
+        let firstOfNextMonth = BillDay(calendar.date(from: DateComponents(
+            year: calendar.component(.year, from: nextMonth),
+            month: calendar.component(.month, from: nextMonth),
+            day: 1,
+            hour: 12
+        ))!)
+        return [
+            Bill(name: "Electricity", amount: Decimal(string: "78.40")!, due: offset(-3), isEstimate: true),
+            Bill(name: "Internet", amount: Decimal(string: "59.99")!, due: offset(1), isEstimate: false),
+            Bill(name: "Car insurance", amount: Decimal(string: "124.00")!, due: offset(7), isEstimate: false),
+            Bill(name: "Rent", amount: Decimal(string: "1450.00")!, due: firstOfNextMonth, isEstimate: false),
+        ]
+    }
+}
+#endif
+
 struct BillCurrency {
     let locale: Locale
 

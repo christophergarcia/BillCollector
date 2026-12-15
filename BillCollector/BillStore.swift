@@ -7,11 +7,14 @@ final class BillStore {
     private(set) var isLoaded = false
     private let file: URL
     private let legacyFile: URL
+    private let initialBills: [Bill]
 
     init(file: URL = URL.applicationSupportDirectory.appending(path: "Bills.json"),
-         legacyFile: URL = URL.documentsDirectory.appending(path: "bills")) {
+         legacyFile: URL = URL.documentsDirectory.appending(path: "bills"),
+         initialBills: [Bill] = []) {
         self.file = file
         self.legacyFile = legacyFile
+        self.initialBills = initialBills
     }
 
     var total: Decimal { bills.reduce(0) { $0 + $1.amount } }
@@ -22,6 +25,8 @@ final class BillStore {
             bills = try JSONDecoder().decode([Bill].self, from: data).sorted(by: Bill.dueOrder)
         } else if let data = try readIfPresent(legacyFile) {
             try persist(LegacyBill.read(data))
+        } else if !initialBills.isEmpty {
+            try persist(initialBills)
         }
         isLoaded = true
     }
