@@ -45,4 +45,8 @@ xcodebuild -project "Bill Collector.xcodeproj" -scheme BillCollector \
 
 If the JSON file is absent and the original `Documents/bills` archive is available, the app imports it and keeps the archive. The checked-in build uses `com.cmgarcia.BillCollector.dev`, which has a separate data container. An in-place upgrade needs the original bundle identifier and access to the original container.
 
-[Model and storage tests](BillCollectorTests/BillStoreTests.swift) · [UI workflow test](BillCollectorUITests/BillFlowTests.swift) · [MIT license](LICENSE)
+[Model and storage tests](BillCollectorTests/BillStoreTests.swift) · [UI workflow test](BillCollectorUITests/BillFlowTests.swift)
+
+## License
+
+The [MIT License](LICENSE) permits free use, modification, and distribution, including in commercial products. Keep Christopher Garcia’s copyright notice and the MIT permission notice in all copies or substantial portions of the software.
