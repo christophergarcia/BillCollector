@@ -19,6 +19,13 @@ struct BillDay: Codable, Equatable, Comparable {
         day = parts.day!
     }
 
+    // Calendar.date(from:) normalizes impossible dates instead of reporting corruption.
+    var isValid: Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        return DateComponents(year: year, month: month, day: day).isValidDate(in: calendar)
+    }
+
     var date: Date {
         Self.calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 12))!
     }
@@ -51,7 +58,18 @@ struct Bill: Identifiable, Codable, Equatable {
     }
 }
 
-#if DEBUG
+enum BillFilter: String, CaseIterable {
+    case all = "All bills", upcoming = "Upcoming", overdue = "Overdue"
+
+    func includes(_ bill: Bill, today: BillDay) -> Bool {
+        switch self {
+        case .all: true
+        case .upcoming: bill.due >= today
+        case .overdue: bill.due < today
+        }
+    }
+}
+
 extension Bill {
     static func simulatorSamples(relativeTo now: Date = .now) -> [Bill] {
         var calendar = Calendar(identifier: .gregorian)
@@ -75,7 +93,6 @@ extension Bill {
         ]
     }
 }
-#endif
 
 struct BillCurrency {
     let locale: Locale

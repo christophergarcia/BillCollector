@@ -116,6 +116,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 06CB67C35A91E16DBD17B949 /* Build configuration list for BillCollector */;
 			buildPhases = (
+				18232F46B8A109F6AAA7F1C4 /* Run regular model tests */,
 				D8AFF257B45D0C513672EC45 /* Sources */,
 				91024282FFD499F5807DB5BC /* Frameworks */,
 				DC549ACCB7C726C62ECFD4E2 /* Resources */,
@@ -228,6 +229,32 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		18232F46B8A109F6AAA7F1C4 /* Run regular model tests */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/Package.swift",
+				"$(SRCROOT)/Scripts/prebuild.sh",
+				"$(SRCROOT)/BillCollector",
+				"$(SRCROOT)/BillCollector/Bill.swift",
+				"$(SRCROOT)/BillCollector/BillStore.swift",
+				"$(SRCROOT)/BillCollectorTests",
+				"$(SRCROOT)/BillCollectorTests/BillStoreTests.swift",
+				"$(SRCROOT)/BillCollectorTests/BillFuzzTests.swift",
+			);
+			name = "Run regular model tests";
+			outputPaths = (
+				"$(TARGET_TEMP_DIR)/BillCollectorChecks",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/prebuild.sh\" --quick\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		D8AFF257B45D0C513672EC45 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -314,8 +341,8 @@
 				PRODUCT_NAME = "Bill Collector";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_MODULE_NAME = BillCollector;
-				CURRENT_PROJECT_VERSION = 2;
-				MARKETING_VERSION = 2.0;
+				CURRENT_PROJECT_VERSION = 3;
+				MARKETING_VERSION = 2.0.1;
 				INFOPLIST_KEY_CFBundleDisplayName = "Bill Collector";
 				INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.finance;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -334,8 +361,8 @@
 				PRODUCT_NAME = "Bill Collector";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_MODULE_NAME = BillCollector;
-				CURRENT_PROJECT_VERSION = 2;
-				MARKETING_VERSION = 2.0;
+				CURRENT_PROJECT_VERSION = 3;
+				MARKETING_VERSION = 2.0.1;
 				INFOPLIST_KEY_CFBundleDisplayName = "Bill Collector";
 				INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.finance;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

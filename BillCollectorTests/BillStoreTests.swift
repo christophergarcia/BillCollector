@@ -73,6 +73,21 @@ struct BillStoreTests {
         #expect(store.bills.isEmpty)
     }
 
+    @Test func rejectsInvalidCivilDaysAndDuplicateIDsWithoutOverwriting() throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let valid = #"{"id":"00000000-0000-0000-0000-000000000001","name":"Gas","amount":1,"due":{"year":2027,"month":2,"day":28},"isEstimate":false}"#
+        let impossible = valid.replacingOccurrences(of: #""day":28"#, with: #""day":30"#)
+        for json in ["[\(impossible)]", "[\(valid),\(valid)]"] {
+            let original = Data(json.utf8)
+            try original.write(to: file)
+            let store = makeStore()
+            #expect(throws: (any Error).self) { try store.load() }
+            #expect(!store.isLoaded)
+            #expect(try Data(contentsOf: file) == original)
+        }
+    }
+
     @Test func seedsInitialBillsOnceWithoutResurrectingDeletedData() throws {
         defer { try? FileManager.default.removeItem(at: folder) }
         let samples = Bill.simulatorSamples()

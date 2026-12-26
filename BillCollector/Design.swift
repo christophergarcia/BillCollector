@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Palette {
-    static let brandBlue = Color(red: 40 / 255, green: 120 / 255, blue: 189 / 255)
+    static let brandBlue = Color(red: 23 / 255, green: 91 / 255, blue: 152 / 255)
     static let blue = Color(light: 0x005FB1, dark: 0x84C8FF)
     static let green = Color(light: 0x009245, dark: 0x69D78F)
     static let ink = Color(light: 0x192C3E, dark: 0xF0F6FA)

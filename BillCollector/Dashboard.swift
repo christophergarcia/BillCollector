@@ -1,17 +1,5 @@
 import SwiftUI
 
-private enum BillFilter: String, CaseIterable {
-    case all = "All bills", upcoming = "Upcoming", overdue = "Overdue"
-
-    func includes(_ bill: Bill, today: BillDay) -> Bool {
-        switch self {
-        case .all: true
-        case .upcoming: bill.due >= today
-        case .overdue: bill.due < today
-        }
-    }
-}
-
 private enum DashboardSheet: Identifiable {
     case add, edit(Bill), guide
 
@@ -159,6 +147,7 @@ struct Dashboard: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
                         .modifier(LabelCaps()).foregroundStyle(Palette.blue)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text("Overview")
                         .font(.system(.largeTitle, design: .serif, weight: .medium))
                         .fontWidth(.expanded).accessibilityAddTraits(.isHeader)
@@ -240,7 +229,8 @@ struct Dashboard: View {
             Label("Add bill", systemImage: "plus")
                 .font(.headline).foregroundStyle(.white).padding(.horizontal, 22).padding(.vertical, 7)
         }
-        .buttonStyle(.glassProminent)
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
         .tint(Palette.brandBlue)
         .accessibilityIdentifier("addBill")
     }
@@ -313,6 +303,7 @@ private struct BalanceCard: View {
     let nextBill: Bill?
     let currency: BillCurrency
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize = 48.0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -324,10 +315,17 @@ private struct BalanceCard: View {
                 .contentTransition(.numericText()).padding(.top, 4)
             Spacer(minLength: 23)
             Rectangle().fill(.white.opacity(0.27)).frame(height: 1)
-            ViewThatFits(in: .horizontal) {
-                HStack { footerLabel; Spacer(minLength: 8); footerValue }
-                VStack(alignment: .leading, spacing: 4) { footerLabel; footerValue }
+            Group {
+                if typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 4) { footerLabel; footerValue }
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack { footerLabel; Spacer(minLength: 8); footerValue }
+                        VStack(alignment: .leading, spacing: 4) { footerLabel; footerValue }
+                    }
+                }
             }
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 11)
         }
         .padding(20).frame(maxWidth: .infinity, minHeight: 181, alignment: .leading)
@@ -343,6 +341,6 @@ private struct BalanceCard: View {
 
     private var footerValue: some View {
         Text(nextBill.map { "\($0.name) · \($0.due.date.formatted(.dateTime.month(.abbreviated).day()))" } ?? "No bills scheduled")
-            .font(.caption.weight(.medium)).lineLimit(2)
+            .font(.caption.weight(.medium)).lineLimit(typeSize.isAccessibilitySize ? nil : 2)
     }
 }

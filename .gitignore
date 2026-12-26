@@ -5,3 +5,6 @@ xcuserdata/
 *.xcuserstate
 *.xcarchive
 *.xcresult
+
+.build/
+.swiftpm/

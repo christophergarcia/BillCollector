@@ -22,7 +22,10 @@ final class BillStore {
     func load() throws {
         guard !isLoaded else { return }
         if let data = try readIfPresent(file) {
-            bills = try JSONDecoder().decode([Bill].self, from: data).sorted(by: Bill.dueOrder)
+            let decoded = try JSONDecoder().decode([Bill].self, from: data)
+            guard Set(decoded.map(\.id)).count == decoded.count,
+                  decoded.allSatisfy({ $0.due.isValid }) else { throw CocoaError(.fileReadCorruptFile) }
+            bills = decoded.sorted(by: Bill.dueOrder)
         } else if let data = try readIfPresent(legacyFile) {
             try persist(LegacyBill.read(data))
         } else if !initialBills.isEmpty {
